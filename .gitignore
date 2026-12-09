@@ -1,2 +1,7 @@
 flight-ops-airflow
 .venv
+.env
+__pycache__
+logs
+plugins
+data
