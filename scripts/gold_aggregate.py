@@ -1,14 +1,8 @@
 #!/usr/bin/env python
 # coding: utf-8
 
-# In[1]:
-
-
 import pandas as pd
 from pathlib import Path
-
-
-# In[ ]:
 
 
 def run_gold_aggregate(**context):
@@ -19,7 +13,7 @@ def run_gold_aggregate(**context):
     df = pd.read_csv(silver_file)
 
     agg = (
-        df.groupBy("origin_country")
+        df.groupby("origin_country")
         .agg(total_flights=("icao24", "count"),
              avg_velocity=("velocity", "mean"),
              on_ground=("on_ground", "sum"),
@@ -28,7 +22,7 @@ def run_gold_aggregate(**context):
     )
 
     gold_path = Path(silver_file.replace("silver", "gold"))
+    gold_path.parent.mkdir(parents=True, exist_ok=True)
+    
     context["ti"].xcom_push(key="gold_file", value=str(gold_path))
     agg.to_csv(gold_path, index=False)
-
-

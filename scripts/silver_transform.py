@@ -1,15 +1,9 @@
 #!/usr/bin/env python
 # coding: utf-8
 
-# In[1]:
-
-
 import json
 import pandas as pd
 from pathlib import Path
-
-
-# In[ ]:
 
 
 def run_silver_transform(**context):
@@ -17,14 +11,14 @@ def run_silver_transform(**context):
 
     bronze_file = context["ti"].xcom_pull(
         key="bronze_file",
-        task_id="bronze_ingest"
+        task_ids="bronze_ingest"
     )
-
+    
     if not bronze_file:
         raise ValueError("Bronze file not available in XCom")
 
     silver_path = Path("/opt/airflow/data/silver")
-    silver_path.mkdir(parent=True, exist_ok=True)
+    silver_path.mkdir(parents=True, exist_ok=True)
 
     with open(bronze_file, "r") as f:
         raw = json.load(f)
@@ -48,16 +42,17 @@ def run_silver_transform(**context):
         "squawk",
         "spi",
         "position_source",
-        "category"
+        # "category"
     ]
 
     df = df_raw[
         [
-            "icao24", "origin_country", "velocity", "geo_altitude",
+            "icao24", "origin_country", "velocity", "geo_altitude", "on_ground"
         ]
     ]
 
     output_file = silver_path / f"flights_silver_{execution_date}.csv"
+
     df.to_csv(output_file, index=False)
 
     context["ti"].xcom_push(
@@ -66,11 +61,3 @@ def run_silver_transform(**context):
     )
 
     print(f"New silver file generated: {silver_path}")
-
-
-# In[ ]:
-
-
-# To execute this:
-# jupyter nbconvert --to script silver_transform.ipynb
-

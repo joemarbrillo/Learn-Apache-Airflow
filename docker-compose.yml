@@ -47,6 +47,7 @@ services:
       - ./logs:/opt/airflow/logs
       - ./plugins:/opt/airflow/plugins
       - ./data:/opt/airflow/data
+      - ./secrets/snowflake:/opt/airflow/secrets/snowflake:ro
     ports:
       - "8080:8080"
     command: webserver
@@ -67,6 +68,7 @@ services:
       - ./logs:/opt/airflow/logs
       - ./plugins:/opt/airflow/plugins
       - ./data:/opt/airflow/data
+      - ./secrets/snowflake:/opt/airflow/secrets/snowflake:ro
     command: scheduler
 
 volumes:
