@@ -19,7 +19,8 @@ def load_gold_to_snowflake(**context):
     if not gold_file:
         raise ValueError("Gold file not found in xcom")
 
-    execution_date = context["data_interval_start"].strftime("%Y-%m-%d-%H-%M-%S")
+    # execution_date = context["data_interval_start"].strftime("%Y-%m-%d-%H-%M-%S")
+    execution_date = context["data_interval_start"]
     df = pd.read_csv(gold_file)
 
      # Get Airflow connection
@@ -77,7 +78,7 @@ def load_gold_to_snowflake(**context):
 
         # Continue with your Gold data loading logic here
         merge_sql = """
-            MERGE INTO FLIGHT_KPIS tgt
+            MERGE INTO FLIGHTS_KPIS tgt
             USING (
                 SELECT
                     TO_TIMESTAMP(%s) AS WINDOW_START,

@@ -60,5 +60,14 @@ docker compose exec airflow-scheduler airflow dags list-import-errors
 docker compose exec airflow-scheduler airflow dags list
 ```
 
+> Check your snowflake connection
+```bash
+docker compose exec airflow-scheduler python -c "from airflow.hooks.base import BaseHook; c=BaseHook.get_connection('flight_snowflake'); print('Login:',c.login); print('Password configured:',bool(c.password)); print('Key:',c.extra_dejson.get('private_key_file'))"
+```
+
+> Get hash
+```bash
+Get-FileHash .\secrets\snowflake\rsa_key.p8 -Algorithm SHA256
+```
 
 

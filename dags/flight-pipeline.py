@@ -43,10 +43,6 @@ with DAG(
         python_callable=run_gold_aggregate,
     )
     
-    # to_snowflake = PythonOperator(
-    #     task_id="load_gold_to_snowflake",
-    #     python_runnable="load_gold_to_snowflake",
-    # )
     to_snowflake = PythonOperator(
         task_id="gold_to_snowflake",
         python_callable=load_gold_to_snowflake
