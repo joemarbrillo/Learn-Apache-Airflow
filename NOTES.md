@@ -69,5 +69,3 @@ docker compose exec airflow-scheduler python -c "from airflow.hooks.base import 
 ```bash
 Get-FileHash .\secrets\snowflake\rsa_key.p8 -Algorithm SHA256
 ```
-
-
